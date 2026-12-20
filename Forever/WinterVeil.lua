@@ -9,74 +9,70 @@ RXPGuides.RegisterGuide([[
     #completewith next
     .zone Ironforge >>Head to Ironforge
   step
-    #completewith next
-    .goto Ironforge,19.8,53.6,1 >>Go to the Inn
-    >>Target a |cRXP_FRIENDLY_Winter Reveler|r to automatically kiss them or use /kiss.
-    >>|cFFFCDC00Note|r: Collect 9 |c99ffff99Mistletoe|r and 10 |c99ffff99Handful of Snowflakes|r from |cRXP_FRIENDLY_Winter Revelers|r through /kiss (available once per hour).
-    .emote KISS,15760
-    .target Winter Reveler
-  step
-    >>Buy |cFF00BCD4Ice Cold Milk|r from the |cRXP_FRIENDLY_ Innkeeper|r
-    .collect 1179,2
+    >>Buy |cRXP_LOOT_Ice Cold Milk|r from the |cRXP_FRIENDLY_ Innkeeper|r
+    .collect 1179,1,7025,1
     .goto Ironforge,18.4,51.3
   step
+    >>Talk to |cRXP_FRIENDLY_Goli Krumn|r (near the bank)
+    .accept 7062 >>The Reason for the Season
+    .goto Ironforge,30.3,59.4
+    .target Goli Krumn
+  step
     >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r (outside the bank)
+    .accept 7022 >>Greatfather Winter is Here!
     .accept 7042 >>Stolen Winter Veil Treats
     .accept 8762 >>Metzen the Reindeer
     .goto Ironforge,33.5,67.2
     .target Wulmort Jinglepocket
   step
     #completewith next
-    >>Buy Ingredients and Cooking Recipes
-    >>From |cRXP_FRIENDLY_Macey Jinglepocket|r:
-    .collect 34412,1
+    >>Buy Ingredients and the Cooking Recipe
     >>From |cRXP_FRIENDLY_Wulmort Jinglepocket|r:
-    .collect 17194,7
-    .collect 17196,2
-    .collect 17202,2
-    >>Holiday Recipes (|cFFFCDC00if needed|r)
+    .collect 17194,5
+    >>Holiday Recipe (|cRXP_WARN_if needed|r)
     .collect 17200,1
-    .collect 17201,1
-    .collect 34413,1
     .goto Ironforge,33.4,67.6
     .target Wulmort Jinglepocket
-    .target Macey Jinglepocket
   step
     #completewith next
     >>Buy from the Auction House
-    .collect 6889,6
+    .collect 6889,5
     .goto Ironforge,24.7,74.1
   step
-    >>Cook Holiday recipes next to the brazier or create your own cooking fire.
+    >>Cook |cRXP_LOOT_Gingerbread Cookies|r next to the brazier or create your own cooking fire.
     .goto Ironforge,33.61,65.46
-    .achievement 1688,1
-    .achievement 1688,2
-    .achievement 1688,3
+    .collect 17197,5,7025,1
   step
     #completewith next
     >>Make sure you have these items for the next quest
-    .collect 17197,5
-    .collect 1179,2
+    .collect 17197,5,7025,1
+    .collect 1179,1,7025,1
   step
     >>Talk to |cRXP_FRIENDLY_Greatfather Winter|r
+    .turnin 7022 >>Greatfather Winter is Here!
     .accept 7025
     .turnin 7025
     .goto Ironforge,33.15,65.46
     .target Greatfather Winter
   step
+    >>Talk to |cRXP_FRIENDLY_Historian Karnik|r in The Hall of Explorers
+    .turnin 7062 >>The Reason for the Season
+    .accept 7063 >>The Feast of Winter Veil
+    .goto Ironforge,77.5,11.8
+    .target Historian Karnik
+  step
     >>Go to The High Seat of Ironforge
-    >>Throw a snowball at |cRXP_FRIENDLY_King Magni Bronzebeard|r
-    .use 17202
+    >>Talk to |cRXP_FRIENDLY_King Magni Bronzebeard|r
+    .turnin 7063 >>The Feast of Winter Veil
     .goto Ironforge,39.3,55.9
     .target King Magni Bronzebeard
-    .achievement 1255,1
   step
     #completewith next
     .fly Thorium Point
     .goto Ironforge,55.6,47.8
   step
-    >>Open the |c99ffff99Smokywood Satchel|r in your bag
-    >>Use the |c99ffff99Pouch of Reindeer Dust|r to free |cRXP_FRIENDLY_Metzen|r
+    >>Open the |cRXP_LOOT_Smokywood Satchel|r in your bag
+    >>Use the |cRXP_LOOT_Pouch of Reindeer Dust|r to free |cRXP_FRIENDLY_Metzen|r
     .complete 8762,1
     .use 21315
     .use 21211
@@ -93,8 +89,8 @@ RXPGuides.RegisterGuide([[
     .goto Alterac Mountains,35.4,72.6
     .target Strange Snowman
   step
-    >>Kill |cFFFF5722The Abominable Greench|r. He has a 5-min re-spawn timer and has multiple spawn locations (see the map / follow the arrow).
-    >>Loot him for the |cFF00BCD4Stolen Treats|r.
+    >>Kill |cRXP_ENEMY_The Abominable Greench|r. He has a 5-min re-spawn timer and has multiple spawn locations (see the map / follow the arrow).
+    >>Loot him for the |cRXP_LOOT_Stolen Treats|r.
     .goto Alterac Mountains,35,69,0
     .goto Alterac Mountains,38,72,0
     .goto Alterac Mountains,40,67,0
@@ -117,241 +113,45 @@ RXPGuides.RegisterGuide([[
     .accept 7045 >>A Smokywood Pastures' Thank You!
     .goto Ironforge,33.5,67.2
     .target Wulmort Jinglepocket
-    .achievement 273,1
+  step
+    >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r
+    >>|cRXP_WARN_NOTE|r: Requires 300 Cooking and 5 gold. This step is skipped if your Cooking is below 300.
+    .accept 8763 >>The Hero of the Day
+    .goto Ironforge,33.5,67.2
+    .target Wulmort Jinglepocket
+    .skill cooking,<300,1
   step
     >>Talk to |cRXP_FRIENDLY_Greatfather Winter|r
     .turnin 7045 >>A Smokywood Pastures' Thank You!
     .goto Ironforge,33.1,65.5
     .target Greatfather Winter
-    .achievement 279,1
   step
-    #completewith next
-    .zone Blade's Edge Mountains >>Travel to Ogri'la in Blade's Edge Mountains
+    .isOnQuest 8763
+    >>Buy |cRXP_LOOT_Deeprock Salt|r from the Auction House
+    .collect 8150,1,8763,1
+    .goto Ironforge,24.7,74.1
   step
-    >>Talk to |cRXP_FRIENDLY_Chu'a'lor|r
-    .accept 11025 >>The Crystals
-    .goto Blade's Edge Mountains,28.8,57.4
-    .target Chu'a'lor
+    .isOnQuest 8763
+    >>Click the |cRXP_FRIENDLY_Holly Preserver|r next to |cRXP_FRIENDLY_Wulmort Jinglepocket|r
+    .turnin 8763 >>The Hero of the Day
+    .goto Ironforge,35.0,68.2
   step
-    >>Kill mobs in the area.
-    .collect 32569,15 >>Apexis Shards
-    .isOnQuest 11025
+    >>Talk to the |cRXP_FRIENDLY_Wonderform Operator|r outside the gates of Ironforge
+    >>|cRXP_WARN_NOTE|r: This quest is available from Dec 25th through the end of the event.
+    .accept 8827 >>Winter's Presents
+    .goto Dun Morogh,53.2,35.6
+    .target Wonderform Operator
   step
-    >>Return to |cRXP_FRIENDLY_Chu'a'lor|r
-    .turnin 11025 >>The Crystals
-    .goto Blade's Edge Mountains,28.8,57.4
-    .target Chu'a'lor
+    >>Talk to |cRXP_FRIENDLY_Greatfather Winter|r
+    .turnin 8827 >>Winter's Presents
+    .goto Ironforge,33.1,65.5
+    .target Greatfather Winter
   step
-    >>Talk to |cRXP_FRIENDLY_Torkus|r
-    .accept 11030 >>Our Boy Wants To Be A Skyguard Ranger
-    .goto Blade's Edge Mountains,28.4,57.6
-    .target Torkus
-  step
-    >>Go to and click the Fel Crystalforge
-    .goto Blade's Edge Mountains,29.5,81.1
-    .collect 32598,1
-    .isOnQuest 11030
-  step
-    >>Return to |cRXP_FRIENDLY_Torkus|r
-    .turnin 11030 >>Our Boy Wants To Be A Skyguard Ranger
-    .goto Blade's Edge Mountains,28.4,57.6
-    .target Torkus
-  step
-    >>Talk to |cRXP_FRIENDLY_Chu'a'lor|r
-    .accept 11062 >>The Skyguard Outpost
-    .goto Blade's Edge Mountains,28.8,57.4
-    .target Chu'a'lor
-  step
-    >>Talk to |cRXP_FRIENDLY_Sky Commander Keller|r
-    .turnin 11062 >>The Skyguard Outpost
-    .goto Blade's Edge Mountains,27.4,52.6
-    .target Sky Commander Keller
-  step
-    >>Talk to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .accept 11010 >>Bombing Run
-    .goto Blade's Edge Mountains,27.6,52.8
-    .target Sky Sergeant Vanderlip
-  step
-    >>Head to Forge Camp Wrath
-    >>Use the Skyguard Bombs in your bags
-    .use 32456
-    .complete 11010,1
-    .goto Blade's Edge Mountains,34,41
-  step
-    >>Return to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .goto Blade's Edge Mountains,27.6,52.8
-    .turnin 11010 >>Bombing Run
-    .target Sky Sergeant Vanderlip
-  step
-    >>Talk to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .accept 11023 >>Bomb Them Again!
-    .goto Blade's Edge Mountains,27.6,52.8
-    .target Sky Sergeant Vanderlip
-  step
-    >>While mounted, use the |c99ffff99Fresh Holly|r or |c99ffff99Preserved Holly|r in your bag.
-    >>Head to Forge Camp Wrath
-    >>Use the Skyguard Bombs in your bags
-    .use 21212
-    .use 21213
-    .use 32456
-    .complete 11023,1
-    .goto Blade's Edge Mountains,34,41
-  step
-    >>Return to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .goto Blade's Edge Mountains,27.6,52.8
-    .turnin 11023 >>Bomb Them Again!
-    .target Sky Sergeant Vanderlip
-    .achievement 1282,1
-  step
-    >>Collect |c99ffff99Mistletoe|r from |cRXP_FRIENDLY_Winter Revelers|r through /kiss (available once per hour).
-    .collect 21519,9
-    .emote KISS,15760
-    .target Winter Reveler
-  step
-    #completewith next
-    .zone Stormwind City >>Head to Stormwind
-  step
-    >>Use |c99ffff99Mistletoe|r on the |cRXP_FRIENDLY_Brothers|r in Cathedral Square, Stormwind.
-    >>|cRXP_FRIENDLY_Brother Crowley|r is downstairs in the Cathedral.
-    .use 21519
-    .goto Stormwind City,55,54.1,3,0 -- Kristoff
-    .goto Stormwind City,53.3,45.3,3,0 -- Cassius
-    .goto Stormwind City,49.5,45.2,3,0 -- Joshua
-    .goto Stormwind City,50.8,44.9,3,0 -- Benjamin
-    .goto Stormwind City,52.6,43.2,3,0 -- Crowley
-    .target Brother Kristoff
-    .target Brother Joshua
-    .target Brother Cassius
-    .target Brother Benjamin
-    .target Brother Crowley
-    .achievement 1686,5 -- Kristoff SW
-    .achievement 1686,3 -- Cassius SW
-    .achievement 1686,9 -- Joshua SW
-    .achievement 1686,1 -- Benjamin SW
-    .achievement 1686,6 -- Crowley SW
-  step
-    #completewith next
-    .zone Elwynn Forest >>Head to Goldshire
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Brother Wilhelm|r in Goldshire.
-    .use 21519
-    .goto Elwynn Forest,41.1,66.0
-    .target Brother Wilhelm
-    .achievement 1686,2 -- Wilhelm
-  step
-    #completewith next
-    .fly Rebel Camp
-    .goto Stormwind City,71.0,72.5
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Brother Nimetz|r in STV.
-    .use 21519
-    .goto Stranglethorn Vale,37.8,3.6
-    .target Brother Nimetz
-    .achievement 1686,8 -- Nimetz
-  step
-    #completewith next
-    .zone Dustwallow Marsh >>Head to Theramore
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Brother Karman|r in Theramore.
-    .use 21519
-    .goto Dustwallow Marsh,67.4,47.4
-    .target Brother Karman
-    .achievement 1686,4 -- Karman
-  step
-    #completewith next
-    .fly Nijel's Point
-    .goto Dustwallow Marsh,67.5,51.3
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Brother Anton|r at Nijel's Point.
-    .use 21519
-    .goto Desolace,66.4,7.8
-    .target Brother Anton
-    .achievement 1686,7 -- Anton
-  step
-    #completewith next
-    >>Collect |c99ffff99Handful of Snowflakes|r from |cRXP_FRIENDLY_Winter Revelers|r through /kiss (available once per hour).
-    >>The snowflakes are tradeable, so you can farm them on alts.
-    .collect 34191,10
-    .emote KISS,15760
-    .target Winter Reveler
-  step
-    >>Use the |c99ffff99Handful of Snowflakes|r on the Alliance Race/Class combos below:
-    .use 34191
-    .achievement 1687,1 -- Draenei Priest
-    .achievement 1687,3 -- Human Warrior
-    .achievement 1687,6 -- Dwarf Paladin
-    .achievement 1687,7 -- Gnome Mage
-    .achievement 1687,8 -- Night Elf Druid
-  step
-    #sticky
-    >>Use the |cRXP_FRIENDLY_Wondervolt Machine|r in the middle of Dalaran to transform into a Little Helper.
-    >>Queue for Wintergrasp or any BG
-    .achievement 252,1 >>Earn Honorable kills as a Little Helper
-  step
-    >>Use the |c99ffff99Handful of Snowflakes|r on the |cFFFF5722Horde|r Race/Class combos below:
-    .use 34191
-    .achievement 1687,2 -- Troll Hunter
-    .achievement 1687,4 -- Orc Death Knight
-    .achievement 1687,5 -- Undead Rogue
-    .achievement 1687,9 -- Tauren Shaman
-    .achievement 1687,10 -- Blood Elf Warlock
-  step
-    #completewith next
-    >>24 hours after completing "A Smokywood Pastures' Thank You!" you will receive a |c99ffff99Winter Veil Disguise Kit|r in the mail. It requires 1 Snowball to use.
-    .collect 17712,1
-    .collect 17202,1
-  step
-    >>While in Dalaran, use the |c99ffff99Winter Veil Disguise Kit|r and /dance with another |cRXP_FRIENDLY_Player|r disguised as a Snowman.
-    .use 17712
-    .achievement 1690,1
-  step
-    #completewith next
-    >>24 hours after completing "Treats for Greatfather Winter" you will receive a |c99ffff99Smokywood Pastures Sampler|r in the mail. It contains a piece of |c99ffff99Graccu's Mince Meat Fruitcake|r.
-    .collect 21215,1
-    .use 17685
-  step
-    #completewith next
-    >>Travel to Borean Tundra and Kill the 2nd boss in the Nexus |cFFFF5722Grand Magus Telestra|r.
-    .collect 21524,1
-    .goto Borean Tundra,27.5,25.97
-    >>-Buy or Craft the following items:
-    .collect 34085,1
-    .collect 34086,1
-  step
-    >>Equip your 3-piece Winter Clothing set
-    .use 21524
-    .use 21525
-    .use 34085
-    .use 34086
-    >>|cFFFCDC00AFTER EQUIPPING|r
-    >>Eat the |c99ffff99Graccu's Mince Meat Fruitcake|r
-    .use 21215
-    .achievement 277,1
-  step
-    #completewith next
-    .zone Ironforge >>Teleport to Ironforge << Mage
-    .zone Ironforge >>Head to Ironforge << !Mage
-  step
-    >>Open one of the presents underneath the Winter Veil tree.
-    >>|cFFFCDC00NOTE|r: The presents are available from Dec 25th through the end of the event.
+    +Open the presents underneath the Winter Veil tree.
+    >>|cRXP_WARN_NOTE|r: The presents are available from Dec 25th through the end of the event.
     .goto Ironforge,33.53,65.72
-    .achievement 1689,1
   step
-    >>|cFFFCDC00Achievement - Merrymaker|r
-    .achievement 1692,1
-    .achievement 1692,2
-    .achievement 1692,3
-    .achievement 1692,4
-    .achievement 1692,5
-    .achievement 1692,6
-    .achievement 1692,7
-    .achievement 1692,8
-    .achievement 1692,9
-    .achievement 1692,10
-    .achievement 1692,11
-    >>|cFFFCDC00RELOAD|r THIS GUIDE IF YOU ARE MISSING CHECKS!
-  step
-    >>CONGRATULATIONS!!! You should now have the |c99ffff00Merrymaker|r Achievement.
+    +CONGRATULATIONS!!! You have completed the Winter Veil guide.
 ]])
 
 RXPGuides.RegisterGuide([[
@@ -361,28 +161,18 @@ RXPGuides.RegisterGuide([[
   #version 1
   #group Forever Holiday Guides
 
-  -- |cFFFCDC00 Achievement / Warning|r
-  -- |cRXP_FRIENDLY_ Friendly|r
-  -- |cFF00BCD4 Item looted for quest turnin|r
-  -- |cFFDB2EEF Item looted to complete quest|r 
-  -- |c99ffff99 Item provided for quest|r
-  -- |cFFFF5722 Kill|r
-  -- |c99ffff99 OR|r
-
   step
     #completewith next
     .zone Orgrimmar >>Head to Orgrimmar
   step
-    #completewith next
-    .goto Orgrimmar,54.06,68.97,1 >>Go to the Inn
-    >>Target a |cRXP_FRIENDLY_Winter Reveler|r to automatically kiss them or use /kiss.
-    >>|cFFFCDC00Note|r: Collect 3 |c99ffff99Mistletoe|r and 10 |c99ffff99Handful of Snowflakes|r from |cRXP_FRIENDLY_Winter Revelers|r through /kiss (available once per hour).
-    .emote KISS,15760
-    .target Winter Reveler
-  step
-    >>Buy |cFF00BCD4Ice Cold Milk|r from the |cRXP_FRIENDLY_ Innkeeper|r
-    .collect 1179,2
+    >>Buy |cRXP_LOOT_Ice Cold Milk|r from the |cRXP_FRIENDLY_ Innkeeper|r
+    .collect 1179,1,6962,1
     .goto Orgrimmar,54.06,68.52
+  step
+    >>Talk to |cRXP_FRIENDLY_Furmund|r (near the bank)
+    .accept 6964
+    .goto Orgrimmar,50.9,65.3
+    .target Furmund
   step
     >>Talk to |cRXP_FRIENDLY_Kaymard Copperpinch|r
     .accept 6961
@@ -392,46 +182,41 @@ RXPGuides.RegisterGuide([[
     .target Kaymard Copperpinch
   step
     #completewith next
-    >>Buy Ingredients and Cooking Recipes
-    >>From |cRXP_FRIENDLY_Kaymard Copperpinch|r:
-    .collect 34412,1
+    >>Buy Ingredients and the Cooking Recipe
     >>From |cRXP_FRIENDLY_Penney Copperpinch|r:
-    .collect 17194,7
-    .collect 17196,2
-    .collect 17202,2
-    >>Holiday Recipes (|cFFFCDC00if needed|r)
+    .collect 17194,5
+    >>Holiday Recipe (|cRXP_WARN_if needed|r)
     .collect 17200,1
-    .collect 17201,1
-    .collect 34413,1
     .goto Orgrimmar,53.22,66.5
-    .target Kaymard Copperpinch
     .target Penney Copperpinch
   step
     #completewith next
     >>Buy from the Auction House
-    .collect 6889,6
+    .collect 6889,5
     .goto Orgrimmar,55.7,62.88
   step
-    >>Cook Holiday recipes next to the bonfire or create your own cooking fire.
+    >>Cook |cRXP_LOOT_Gingerbread Cookies|r next to the bonfire or create your own cooking fire.
     .use 17200
-    .use 17201
-    .use 34413
     .goto Orgrimmar,54.48,70.81
-    .achievement 1688,1
-    .achievement 1688,2
-    .achievement 1688,3
+    .collect 17197,5,6962,1
   step
     #completewith next
     >>Make sure you have these items for the next quest
-    .collect 17197,5
-    .collect 1179,2
+    .collect 17197,5,6962,1
+    .collect 1179,1,6962,1
   step
-    >>Talk to |cRXP_FRIENDLY_Greatfather Winter|r
+    >>Talk to |cRXP_FRIENDLY_Great-father Winter|r
     .turnin 6961
     .accept 6962
     .turnin 6962
     .goto Orgrimmar,52.53,68.94
-    .target Greatfather Winter
+    .target Great-father Winter
+  step
+    >>Talk to |cRXP_FRIENDLY_Sagorne Creststrider|r in the Valley of Wisdom
+    .turnin 6964
+    .accept 7061
+    .goto Orgrimmar,38.7,35.9
+    .target Sagorne Creststrider
   step << Mage
     #completewith next
     .zone Thunder Bluff >>Teleport to Thunder Bluff
@@ -440,18 +225,17 @@ RXPGuides.RegisterGuide([[
     .fly Thunder Bluff
     .goto Orgrimmar,45.23,63.73
   step
-    >>Throw a snowball at |cRXP_FRIENDLY_Cairne Bloodhoof|r
-    .use 17202
+    >>Talk to |cRXP_FRIENDLY_Cairne Bloodhoof|r
+    .turnin 7061
     .goto Thunder Bluff,59.8,51.6
     .target Cairne Bloodhoof
-    .achievement 259,1
   step
     #completewith next
     .fly Gadgetzan
     .goto Thunder Bluff,46.83,49.84
   step
-    >>Open the |c99ffff99Smokywood Satchel|r in your bag
-    >>Use the |c99ffff99Pouch of Reindeer Dust|r to free |cRXP_FRIENDLY_Metzen|r
+    >>Open the |cRXP_LOOT_Smokywood Satchel|r in your bag
+    >>Use the |cRXP_LOOT_Pouch of Reindeer Dust|r to free |cRXP_FRIENDLY_Metzen|r
     .complete 8746,1
     .use 21315
     .use 21211
@@ -461,12 +245,6 @@ RXPGuides.RegisterGuide([[
     #completewith next
     .zone Undercity >>Teleport to Undercity << Mage
     .zone Undercity >>Head to Undercity << !Mage
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Brother Malach|r in the War Quarter.
-    .use 21519
-    .goto Undercity,51.6,21.4
-    .target Brother Malach
-    .achievement 1685,1
   step
     #completewith next
     .fly Tarren Mill
@@ -478,8 +256,8 @@ RXPGuides.RegisterGuide([[
     .goto Alterac Mountains,35.4,72.6
     .target Strange Snowman
   step
-    >>Kill |cFFFF5722The Abominable Greench|r. He has a 5-min re-spawn timer and has multiple spawn locations (see the map / follow the arrow).
-    >>Loot him for the |cFF00BCD4Stolen Treats|r.
+    >>Kill |cRXP_ENEMY_The Abominable Greench|r. He has a 5-min re-spawn timer and has multiple spawn locations (see the map / follow the arrow).
+    >>Loot him for the |cRXP_LOOT_Stolen Treats|r.
     .goto Alterac Mountains,35,69,0
     .goto Alterac Mountains,38,72,0
     .goto Alterac Mountains,40,67,0
@@ -502,196 +280,43 @@ RXPGuides.RegisterGuide([[
     .accept 6984
     .goto Orgrimmar,53.22,66.5
     .target Kaymard Copperpinch
-    .achievement 273,1
   step
-    >>Talk to |cRXP_FRIENDLY_Greatfather Winter|r
+    >>Talk to |cRXP_FRIENDLY_Kaymard Copperpinch|r
+    >>|cRXP_WARN_NOTE|r: Requires 300 Cooking and 5 gold. This step is skipped if your Cooking is below 300.
+    .accept 8799
+    .goto Orgrimmar,53.22,66.5
+    .target Kaymard Copperpinch
+    .skill cooking,<300,1
+  step
+    >>Talk to |cRXP_FRIENDLY_Great-father Winter|r
     .turnin 6984
     .goto Orgrimmar,52.53,68.94
-    .target Greatfather Winter
-    .achievement 279,1
+    .target Great-father Winter
   step
-    #sticky
-    #completewith Fa-la-la-la
-    .xp 70 >>You must be |cFFFCDC00level 70|r to do quests in Ogri'la
+    .isOnQuest 8799
+    >>Buy |cRXP_LOOT_Deeprock Salt|r from the Auction House
+    .collect 8150,1,8799,1
+    .goto Orgrimmar,55.7,62.88
   step
-    #completewith next
-    .zone Blade's Edge Mountains >>Travel to Ogri'la in Blade's Edge Mountains
+    .isOnQuest 8799
+    >>Click the |cRXP_FRIENDLY_Holly Preserver|r next to |cRXP_FRIENDLY_Kaymard Copperpinch|r
+    .turnin 8799
+    .goto Orgrimmar,53.6,67.2
   step
-    >>Talk to |cRXP_FRIENDLY_Chu'a'lor|r
-    .accept 11025 >>The Crystals
-    .goto Blade's Edge Mountains,28.8,57.4
-    .target Chu'a'lor
+    >>Talk to the |cRXP_FRIENDLY_Wonderform Operator|r outside Orgrimmar by the zeppelin tower
+    >>|cRXP_WARN_NOTE|r: This quest is available from Dec 25th through the end of the event.
+    .accept 8828
+    .goto Durotar,50.0,13.6
+    .target Wonderform Operator
   step
-    >>Kill mobs in the area.
-    .collect 32569,15 >>Apexis Shards
-    .isOnQuest 11025
+    >>Talk to |cRXP_FRIENDLY_Great-father Winter|r
+    .turnin 8828
+    .goto Orgrimmar,52.53,68.94
+    .target Great-father Winter
   step
-    >>Return to |cRXP_FRIENDLY_Chu'a'lor|r
-    .turnin 11025 >>The Crystals
-    .goto Blade's Edge Mountains,28.8,57.4
-    .target Chu'a'lor
-  step
-    >>Talk to |cRXP_FRIENDLY_Torkus|r
-    .accept 11030 >>Our Boy Wants To Be A Skyguard Ranger
-    .goto Blade's Edge Mountains,28.4,57.6
-    .target Torkus
-  step
-    >>Go to and click the Fel Crystalforge
-    .goto Blade's Edge Mountains,29.5,81.1
-    .collect 32598,1
-    .isOnQuest 11030
-  step
-    >>Return to |cRXP_FRIENDLY_Torkus|r
-    .turnin 11030 >>Our Boy Wants To Be A Skyguard Ranger
-    .goto Blade's Edge Mountains,28.4,57.6
-    .target Torkus
-  step
-    >>Talk to |cRXP_FRIENDLY_Chu'a'lor|r
-    .accept 11062 >>The Skyguard Outpost
-    .goto Blade's Edge Mountains,28.8,57.4
-    .target Chu'a'lor
-  step
-    >>Talk to |cRXP_FRIENDLY_Sky Commander Keller|r
-    .turnin 11062 >>The Skyguard Outpost
-    .goto Blade's Edge Mountains,27.4,52.6
-    .target Sky Commander Keller
-  step
-    >>Talk to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .accept 11010 >>Bombing Run
-    .goto Blade's Edge Mountains,27.6,52.8
-    .target Sky Sergeant Vanderlip
-  step
-    >>Head to Forge Camp Wrath
-    >>Use the Skyguard Bombs in your bags
-    .use 32456
-    .complete 11010,1
-    .goto Blade's Edge Mountains,34,41
-  step
-    >>Return to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .goto Blade's Edge Mountains,27.6,52.8
-    .turnin 11010 >>Bombing Run
-    .target Sky Sergeant Vanderlip
-  step
-    >>Talk to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .accept 11023 >>Bomb Them Again!
-    .goto Blade's Edge Mountains,27.6,52.8
-    .target Sky Sergeant Vanderlip
-  step
-    >>While mounted, use the |c99ffff99Fresh Holly|r or |c99ffff99Preserved Holly|r in your bag.
-    >>Head to Forge Camp Wrath
-    >>Use the Skyguard Bombs in your bags
-    .use 21212
-    .use 21213
-    .use 32456
-    .complete 11023,1
-    .goto Blade's Edge Mountains,34,41
-  step
-    #label Fa-la-la-la
-    >>Return to |cRXP_FRIENDLY_Sky Sergeant Vanderlip|r
-    .goto Blade's Edge Mountains,27.6,52.8
-    .turnin 11023 >>Bomb Them Again!
-    .target Sky Sergeant Vanderlip
-    .achievement 1282,1
-  step
-    #completewith next
-    .zone Borean Tundra >>Travel to Borean Tundra
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Durkot Wolfbrother|r in Warsong Hold.
-    .use 21519
-    .goto Borean Tundra,40.2,55.0
-    .target Durkot Wolfbrother
-    .achievement 1685,3
-  step
-    #completewith next
-    .zone Icecrown >>Travel to Icecrown
-  step
-    >>Use |c99ffff99Mistletoe|r on |cRXP_FRIENDLY_Brother Keltan|r aboard the Horde Airship.
-    .use 21519
-    .target Brother Keltan
-    .achievement 1685,2
-  step
-    #completewith next
-    >>Collect |c99ffff99Handful of Snowflakes|r from |cRXP_FRIENDLY_Winter Revelers|r through /kiss (available once per hour).
-    >>The snowflakes are tradeable, so you can farm them on alts.
-    .collect 34191,10
-    .emote KISS,15760
-    .target Winter Reveler
-  step
-    >>Use the |c99ffff99Handful of Snowflakes|r on the Horde Race/Class combos below:
-    .use 34191
-    .achievement 1687,2 -- Troll Hunter
-    .achievement 1687,4 -- Orc Death Knight
-    .achievement 1687,5 -- Undead Rogue
-    .achievement 1687,9 -- Tauren Shaman
-    .achievement 1687,10 -- Blood Elf Warlock
-  step
-    #sticky
-    >>Use the |cRXP_FRIENDLY_Wondervolt Machine|r in the middle of Dalaran to transform into a Little Helper.
-    >>Queue for Wintergrasp or any BG
-    .achievement 252,1 >>Earn Honorable kills as a Little Helper
-  step
-    >>Use the |c99ffff99Handful of Snowflakes|r on the |cFFFF5722Alliance|r Race/Class combos below:
-    .use 34191
-    .achievement 1687,1 -- Draenei Priest
-    .achievement 1687,3 -- Human Warrior
-    .achievement 1687,6 -- Dwarf Paladin
-    .achievement 1687,7 -- Gnome Mage
-    .achievement 1687,8 -- Night Elf Druid
-  step
-    #completewith next
-    >>24 hours after completing "A Smokywood Pastures' Thank You!" you will receive a |c99ffff99Winter Veil Disguise Kit|r in the mail. It requires 1 Snowball to use.
-    .collect 17712,1
-    .collect 17202,1
-    >>|cFFFCDC00Note|r: The disguise kit is a toy and account-wide.
-  step
-    >>While in Dalaran, use the |c99ffff99Winter Veil Disguise Kit|r and /dance with another |cRXP_FRIENDLY_Player|r disguised as a Snowman.
-    .use 17712
-    .achievement 1690,1
-  step
-    #completewith next
-    >>24 hours after completing "Treats for Greatfather Winter" you will receive a |c99ffff99Smokywood Pastures Sampler|r in the mail. It contains a piece of |c99ffff99Graccu's Mince Meat Fruitcake|r.
-    .collect 21215,1
-    .use 17685
-  step
-    #completewith next
-    >>Travel to Borean Tundra and Kill the 2nd boss in the Nexus |cFFFF5722Grand Magus Telestra|r.
-    .collect 21524,1
-    .goto Borean Tundra,27.5,25.97
-    >>-Buy or Craft the following items:
-    .collect 34085,1
-    .collect 34086,1
-  step
-    >>Equip your 3-piece Winter Clothing set
-    .use 21524
-    .use 21525
-    .use 34085
-    .use 34086
-    >>|cFFFCDC00AFTER EQUIPPING|r
-    >>Eat the |c99ffff99Graccu's Mince Meat Fruitcake|r
-    .use 21215
-    .achievement 277,1
-  step
-    #completewith next
-    .zone Orgrimmar >>Teleport to Orgrimmar << Mage
-    .zone Orgrimmar >>Head to Orgrimmar << !Mage
-  step
-    >>Open one of the presents underneath the Winter Veil tree.
-    >>|cFFFCDC00NOTE|r: The presents are available from Dec 25th through the end of the event.
+    +Open the presents underneath the Winter Veil tree.
+    >>|cRXP_WARN_NOTE|r: The presents are available from Dec 25th through the end of the event.
     .goto Orgrimmar,52.25,69.97
-    .achievement 1689,1
   step
-    >>|cFFFCDC00Achievement - Merrymaker|r
-    .achievement 1691,1
-    .achievement 1691,2
-    .achievement 1691,3
-    .achievement 1691,4
-    .achievement 1691,5
-    .achievement 1691,6
-    .achievement 1691,7
-    .achievement 1691,8
-    .achievement 1691,9
-    .achievement 1691,10
-    .achievement 1691,11
-  step
-  >>CONGRATULATIONS!!! You should now have the Achievement |cFFFCDC00Merrymaker|r.
+    +CONGRATULATIONS!!! You have completed the Winter Veil guide.
 ]])
