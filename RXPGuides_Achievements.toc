@@ -1,9 +1,12 @@
-## Interface: 110200, 50500, 40402, 30405, 20505, 11507
+## Interface: 50504, 30405, 20506, 11599, 16001
 ## Title: RestedXP Achievement Guides
 ## Notes: Achievements
 ## Author: Jazminite
 ## Version: 5.1.0
 ## Dependencies: RXPGuides
+
+# WoW Forever
+Forever/WinterVeil.lua [AllowLoadGameType camelot]
 
 # TBC Classic
 TBC/LunarFestival.lua

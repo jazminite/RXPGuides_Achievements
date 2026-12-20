@@ -1,6 +1,11 @@
 # Changelog
 
 ## Versions
+## 6.0.0
+- General updates to add WoW Forever
+HOLIDAYS
+- Add Forever Winter Veil Guide for Alliance (v1)
+
 ## 5.1.0
 HOLIDAYS
 - Add TBC Midsummer Guide for Horde (v1)
