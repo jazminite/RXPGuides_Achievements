@@ -5,6 +5,7 @@
 - General updates to add WoW Forever
 HOLIDAYS
 - Add Forever Winter Veil Guide for Alliance (v1)
+- Add Forever Winter Veil Guide for Horde (v1)
 
 ## 5.0.0
 HOLIDAYS
