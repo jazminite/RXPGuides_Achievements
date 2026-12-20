@@ -7,7 +7,7 @@ Download the latest release on [Curseforge][2].
 ## Guides
 The guides in this addon are intended for **WoW Classic** only.
 ### WoW Forever Holidays
-- Merrymaker
+- Winter Veil
 
 ### MoP Holidays
 Alliance + Horde

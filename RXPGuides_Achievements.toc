@@ -2,7 +2,7 @@
 ## Title: RestedXP Achievement Guides
 ## Notes: Achievements
 ## Author: Jazminite
-## Version: 5.1.0
+## Version: 6.0.0
 ## Dependencies: RXPGuides
 
 # WoW Forever
@@ -10,7 +10,6 @@ Forever/WinterVeil.lua [AllowLoadGameType camelot]
 
 # TBC Classic
 TBC/LunarFestival.lua
-TBC/Midsummer.lua
 
 # MoP Classic
 MoP/Holidays/HallowsEnd.lua
