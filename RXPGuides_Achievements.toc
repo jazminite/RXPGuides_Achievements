@@ -9,8 +9,21 @@
 Forever/WinterVeil.lua [AllowLoadGameType camelot]
 
 # TBC Classic
-TBC/LunarFestival.lua
+TBC/LunarFestival.lua [AllowLoadGameType tbc]
 
 # MoP Classic
-MoP/Holidays/HallowsEnd.lua
-MoP/Holidays/Pilgrim.lua
+MoP/Holidays/HallowsEnd.lua [AllowLoadGameType mists]
+MoP/Holidays/Pilgrim.lua [AllowLoadGameType mists]
+
+# Wrath Classic
+Wrath/Childrens-Week/MatronPatron.lua [AllowLoadGameType wrath]
+Wrath/Childrens-Week/Pets.lua [AllowLoadGameType wrath]
+Wrath/Elder.lua [AllowLoadGameType wrath]
+Wrath/FlameWarden.lua [AllowLoadGameType wrath]
+Wrath/Hallows-End/CandyBuckets.lua [AllowLoadGameType wrath]
+Wrath/Hallows-End/Hallowed.lua [AllowLoadGameType wrath]
+Wrath/Love-is-in-the-Air/Lovefool.lua [AllowLoadGameType wrath]
+Wrath/Love-is-in-the-Air/Lovefooldailies.lua [AllowLoadGameType wrath]
+Wrath/Merrymaker.lua [AllowLoadGameType wrath]
+Wrath/Noble.lua [AllowLoadGameType wrath]
+Wrath/Pilgrim.lua [AllowLoadGameType wrath]
