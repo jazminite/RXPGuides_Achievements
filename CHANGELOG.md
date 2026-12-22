@@ -1,6 +1,14 @@
 # Changelog
 
 ## Versions
+## 6.0.0
+- General updates to add WoW Forever
+- Update TOC for other game versions
+
+HOLIDAYS
+- Add Forever Winter Veil Guide for Alliance (v1)
+- Add Forever Winter Veil Guide for Horde (v1)
+
 ## 5.0.0
 HOLIDAYS
 - Add TBC Lunar Festival Guide for Alliance (v1)

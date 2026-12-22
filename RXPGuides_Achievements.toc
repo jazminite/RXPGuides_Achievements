@@ -1,13 +1,29 @@
-## Interface: 110200, 50500, 40402, 30405, 20505, 11507
+## Interface: 50504, 30405, 20506, 11599, 16001
 ## Title: RestedXP Achievement Guides
 ## Notes: Achievements
 ## Author: Jazminite
-## Version: 5.0.0
+## Version: 6.0.0
 ## Dependencies: RXPGuides
 
+# WoW Forever
+Forever/WinterVeil.lua [AllowLoadGameType camelot]
+
 # TBC Classic
-TBC/LunarFestival.lua
+TBC/LunarFestival.lua [AllowLoadGameType tbc]
 
 # MoP Classic
-MoP/Holidays/HallowsEnd.lua
-MoP/Holidays/Pilgrim.lua
+MoP/Holidays/HallowsEnd.lua [AllowLoadGameType mists]
+MoP/Holidays/Pilgrim.lua [AllowLoadGameType mists]
+
+# Wrath Classic
+Wrath/Childrens-Week/MatronPatron.lua [AllowLoadGameType wrath]
+Wrath/Childrens-Week/Pets.lua [AllowLoadGameType wrath]
+Wrath/Elder.lua [AllowLoadGameType wrath]
+Wrath/FlameWarden.lua [AllowLoadGameType wrath]
+Wrath/Hallows-End/CandyBuckets.lua [AllowLoadGameType wrath]
+Wrath/Hallows-End/Hallowed.lua [AllowLoadGameType wrath]
+Wrath/Love-is-in-the-Air/Lovefool.lua [AllowLoadGameType wrath]
+Wrath/Love-is-in-the-Air/Lovefooldailies.lua [AllowLoadGameType wrath]
+Wrath/Merrymaker.lua [AllowLoadGameType wrath]
+Wrath/Noble.lua [AllowLoadGameType wrath]
+Wrath/Pilgrim.lua [AllowLoadGameType wrath]

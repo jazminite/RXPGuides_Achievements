@@ -6,10 +6,27 @@ Download the latest release on [Curseforge][2].
 
 ## Guides
 The guides in this addon are intended for **WoW Classic** only.
+
+### WoW Forever Holidays
+- Winter Veil
+
 ### MoP Holidays
 Alliance + Horde
 - Hallows End
 - Pilgrims Bounty
+
+### Wrath Holidays
+Alliance + Horde
+- Winter Veil (Merrymaker)
+
+Alliance only
+- Lunar Festival (To Honor One's Elders)
+- Love is in the Air (Fool For Love)
+- Noblegarden (Noble Gardener)
+- Children's Week (For The Children)
+- Midsummer Fire Festival (The Flame Warden)
+- Hallows End (Hallowed Be Thy Name)
+- Pilgrims Bounty (Pilgrim)
 
 ### TBC Holidays
 - Lunar Festival
