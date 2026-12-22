@@ -20,16 +20,26 @@ RXPGuides.RegisterGuide([[
   step
     >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r (outside the bank)
     .accept 7022 >>Greatfather Winter is Here!
+    .goto Ironforge,33.5,67.2
+    .target Wulmort Jinglepocket
+  step
+    >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r
     .accept 7042 >>Stolen Winter Veil Treats
+    .goto Ironforge,33.5,67.2
+    .target Wulmort Jinglepocket
+    .xp <30,1 -- Skips if below level 30
+  step
+    >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r
     .accept 8762 >>Metzen the Reindeer
     .goto Ironforge,33.5,67.2
     .target Wulmort Jinglepocket
+    .xp <40,1 -- Skips if below level 40
   step
     #completewith next
     >>Buy Ingredients and the Cooking Recipe
     >>From |cRXP_FRIENDLY_Wulmort Jinglepocket|r:
     .collect 17194,5
-    >>Holiday Recipe (|cRXP_WARN_if needed|r)
+    >>|cRXP_WARN_IF YOU HAVEN'T LEARNED IT ALREADY|r:
     .collect 17200,1
     .goto Ironforge,33.4,67.6
     .target Wulmort Jinglepocket
@@ -68,9 +78,11 @@ RXPGuides.RegisterGuide([[
     .target King Magni Bronzebeard
   step
     #completewith next
+    .isOnQuest 8762
     .fly Thorium Point
     .goto Ironforge,55.6,47.8
   step
+    .isOnQuest 8762
     >>Open the |cRXP_LOOT_Smokywood Satchel|r in your bag
     >>Use the |cRXP_LOOT_Pouch of Reindeer Dust|r to free |cRXP_FRIENDLY_Metzen|r
     .complete 8762,1
@@ -79,15 +91,24 @@ RXPGuides.RegisterGuide([[
     .goto Searing Gorge,68.8,34.2
     .target Metzen the Reindeer
   step
-    #completewith next
+    #completewith StrangeSnowman
+    .isOnQuest 8762
     .fly Southshore
     .goto Searing Gorge,37.9,30.8
   step
+    #completewith StrangeSnowman
+    .isNotOnQuest 8762
+    .fly Southshore
+    .goto Ironforge,55.6,47.8
+    .xp <30,1
+  step
+    #label StrangeSnowman
     >>Talk to the |cRXP_FRIENDLY_Strange Snowman|r in Alterac Mountains.
     .turnin 7042 >>Stolen Winter Veil Treats
     .accept 7043 >>You're a Mean One...
     .goto Alterac Mountains,35.4,72.6
     .target Strange Snowman
+    .xp <30,1
   step
     >>Kill |cRXP_ENEMY_The Abominable Greench|r. He has a 5-min re-spawn timer and has multiple spawn locations (see the map / follow the arrow).
     >>Loot him for the |cRXP_LOOT_Stolen Treats|r.
@@ -102,15 +123,23 @@ RXPGuides.RegisterGuide([[
     .complete 7043,1
     .unitscan The Abominable Greench
     .target The Abominable Greench
+    .xp <30,1
   step
     #completewith next
     .zone Ironforge >>Teleport to Ironforge << Mage
     .zone Ironforge >>Return to Ironforge << !Mage
+    .xp <30,1
   step
     >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r
     .turnin 7043 >>You're a Mean One...
-    .turnin 8762 >>Metzen the Reindeer
     .accept 7045 >>A Smokywood Pastures' Thank You!
+    .goto Ironforge,33.5,67.2
+    .target Wulmort Jinglepocket
+    .xp <30,1
+  step
+    .isOnQuest 8762
+    >>Talk to |cRXP_FRIENDLY_Wulmort Jinglepocket|r
+    .turnin 8762 >>Metzen the Reindeer
     .goto Ironforge,33.5,67.2
     .target Wulmort Jinglepocket
   step
@@ -119,12 +148,14 @@ RXPGuides.RegisterGuide([[
     .accept 8763 >>The Hero of the Day
     .goto Ironforge,33.5,67.2
     .target Wulmort Jinglepocket
+    .isQuestTurnedIn 8762
     .skill cooking,<300,1
   step
     >>Talk to |cRXP_FRIENDLY_Greatfather Winter|r
     .turnin 7045 >>A Smokywood Pastures' Thank You!
     .goto Ironforge,33.1,65.5
     .target Greatfather Winter
+    .xp <30,1
   step
     .isOnQuest 8763
     >>Buy |cRXP_LOOT_Deeprock Salt|r from the Auction House
@@ -176,10 +207,20 @@ RXPGuides.RegisterGuide([[
   step
     >>Talk to |cRXP_FRIENDLY_Kaymard Copperpinch|r
     .accept 6961
+    .goto Orgrimmar,53.22,66.5
+    .target Kaymard Copperpinch
+  step
+    >>Talk to |cRXP_FRIENDLY_Kaymard Copperpinch|r
     .accept 6963
+    .goto Orgrimmar,53.22,66.5
+    .target Kaymard Copperpinch
+    .xp <30,1 -- Skips if below level 30
+  step
+    >>Talk to |cRXP_FRIENDLY_Kaymard Copperpinch|r
     .accept 8746
     .goto Orgrimmar,53.22,66.5
     .target Kaymard Copperpinch
+    .xp <40,1 -- Skips if below level 40
   step
     #completewith next
     >>Buy Ingredients and the Cooking Recipe
@@ -231,9 +272,11 @@ RXPGuides.RegisterGuide([[
     .target Cairne Bloodhoof
   step
     #completewith next
+    .isOnQuest 8746
     .fly Gadgetzan
     .goto Thunder Bluff,46.83,49.84
   step
+    .isOnQuest 8746
     >>Open the |cRXP_LOOT_Smokywood Satchel|r in your bag
     >>Use the |cRXP_LOOT_Pouch of Reindeer Dust|r to free |cRXP_FRIENDLY_Metzen|r
     .complete 8746,1
@@ -245,16 +288,19 @@ RXPGuides.RegisterGuide([[
     #completewith next
     .zone Undercity >>Teleport to Undercity << Mage
     .zone Undercity >>Head to Undercity << !Mage
+    .xp <30,1
   step
     #completewith next
     .fly Tarren Mill
     .goto Undercity,63.21,48.42
+    .xp <30,1
   step
     >>Talk to the |cRXP_FRIENDLY_Strange Snowman|r in Alterac Mountains.
     .turnin 6963
     .accept 6983
     .goto Alterac Mountains,35.4,72.6
     .target Strange Snowman
+    .xp <30,1
   step
     >>Kill |cRXP_ENEMY_The Abominable Greench|r. He has a 5-min re-spawn timer and has multiple spawn locations (see the map / follow the arrow).
     >>Loot him for the |cRXP_LOOT_Stolen Treats|r.
@@ -269,15 +315,23 @@ RXPGuides.RegisterGuide([[
     .complete 6983,1
     .unitscan The Abominable Greench
     .target The Abominable Greench
+    .xp <30,1
   step
     #completewith next
     .zone Orgrimmar >>Teleport to Orgrimmar << Mage
     .zone Orgrimmar >>Head to Orgrimmar << !Mage
+    .xp <30,1
   step
     >>Return to |cRXP_FRIENDLY_Kaymard Copperpinch|r
-    .turnin 8746
     .turnin 6983
     .accept 6984
+    .goto Orgrimmar,53.22,66.5
+    .target Kaymard Copperpinch
+    .xp <30,1
+  step
+    .isOnQuest 8746
+    >>Talk to |cRXP_FRIENDLY_Kaymard Copperpinch|r
+    .turnin 8746
     .goto Orgrimmar,53.22,66.5
     .target Kaymard Copperpinch
   step
@@ -286,12 +340,14 @@ RXPGuides.RegisterGuide([[
     .accept 8799
     .goto Orgrimmar,53.22,66.5
     .target Kaymard Copperpinch
+    .isQuestTurnedIn 8746
     .skill cooking,<300,1
   step
     >>Talk to |cRXP_FRIENDLY_Great-father Winter|r
     .turnin 6984
     .goto Orgrimmar,52.53,68.94
     .target Great-father Winter
+    .xp <30,1
   step
     .isOnQuest 8799
     >>Buy |cRXP_LOOT_Deeprock Salt|r from the Auction House
@@ -302,6 +358,10 @@ RXPGuides.RegisterGuide([[
     >>Click the |cRXP_FRIENDLY_Holly Preserver|r next to |cRXP_FRIENDLY_Kaymard Copperpinch|r
     .turnin 8799
     .goto Orgrimmar,53.6,67.2
+  step
+    #completewith next
+    .zone Orgrimmar >>Teleport to Orgrimmar << Mage
+    .zone Orgrimmar >>Head to Orgrimmar << !Mage
   step
     >>Talk to the |cRXP_FRIENDLY_Wonderform Operator|r outside Orgrimmar by the zeppelin tower
     >>|cRXP_WARN_NOTE|r: This quest is available from Dec 25th through the end of the event.
